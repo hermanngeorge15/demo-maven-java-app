@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<FindBugsFilter
+        xmlns="https://github.com/spotbugs/filter/3.0.0"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="https://github.com/spotbugs/filter/3.0.0 https://raw.githubusercontent.com/spotbugs/spotbugs/4.8.6/spotbugs/etc/findbugsfilter.xsd">
+
+    <!--
+        SpotBugs exclusion filter for production Java projects.
+        Add patterns here to exclude false positives or intentional code patterns.
+    -->
+
+    <!-- Exclude Spring Boot application class -->
+    <Match>
+        <Class name="~.*Application"/>
+        <Bug pattern="EI_EXPOSE_REP,EI_EXPOSE_REP2"/>
+    </Match>
+
+    <!-- Exclude DTOs and configuration classes from encapsulation warnings -->
+    <Match>
+        <Or>
+            <Class name="~.*Dto"/>
+            <Class name="~.*DTO"/>
+            <Class name="~.*Config"/>
+            <Class name="~.*Configuration"/>
+            <Class name="~.*Properties"/>
+        </Or>
+        <Bug pattern="EI_EXPOSE_REP,EI_EXPOSE_REP2"/>
+    </Match>
+
+    <!-- Exclude test classes from most checks -->
+    <Match>
+        <Class name="~.*Test"/>
+        <Bug pattern="UWF_FIELD_NOT_INITIALIZED_IN_CONSTRUCTOR"/>
+    </Match>
+
+    <!-- Common false positives with Spring framework -->
+    <Match>
+        <Package name="~.*\.config"/>
+        <Bug pattern="ST_WRITE_TO_STATIC_FROM_INSTANCE_METHOD"/>
+    </Match>
+
+    <!-- Exclude generated code if any -->
+    <Match>
+        <Package name="~.*\.generated\..*"/>
+    </Match>
+
+</FindBugsFilter>
